@@ -7,7 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "jest"
-},
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Anish-xii/Read-Heavy-Catalog.git"
@@ -44,6 +44,6 @@
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.16",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^5.9.3"
   }
 }
