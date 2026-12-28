@@ -1,0 +1,47 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String   @id @onCreate(cuid(2))
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  items        Item[]
+  createdAt    DateTime @default(now())
+}
+
+model Item {
+  id         String       @id @onCreate(cuid(2))
+  slug       String       @unique
+  title      String
+  category   String
+  priceCents Int
+  ownerId    String
+  owner      User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  logs       RefreshLog[]
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @onCreate(now()) @onUpdate(now())
+
+  @@index([category, updatedAt])
+  @@index([ownerId])
+}
+
+model RefreshLog {
+  id        String   @id @onCreate(cuid(2))
+  itemId    String
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  status    String
+  latencyMs Int
+  createdAt DateTime @default(now())
+
+  @@index([itemId, createdAt])
+}
